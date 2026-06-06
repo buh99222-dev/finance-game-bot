@@ -1,0 +1,296 @@
+{
+  "name": "Оптовая компания в кризисе",
+  "months": 6,
+  "decision_order": [
+    "price",
+    "delay",
+    "purchase",
+    "stock",
+    "credit",
+    "expenses",
+    "receivables"
+  ],
+  "initial_state": {
+    "unit_price": 1000.0,
+    "unit_cost": 720.0,
+    "sales_volume": 5000.0,
+    "revenue": 5000000.0,
+    "gross_profit": 1400000.0,
+    "gross_margin_pct": 28.0,
+    "fixed_costs": 1000000.0,
+    "cash": 900000.0,
+    "receivables": 3800000.0,
+    "inventory": 4500000.0,
+    "credit": 2000000.0,
+    "annual_credit_rate": 0.3,
+    "customer_delay_days": 45,
+    "supplier_delay_days": 30
+  },
+  "events": [
+    {
+      "month": 1,
+      "title": "Крупный клиент просит отсрочку 60 дней",
+      "description": "Продажи могут вырасти, но денежные поступления замедляются.",
+      "volume_delta": 0.0,
+      "unit_cost_delta": 0.0,
+      "credit_rate_delta": 0.0
+    },
+    {
+      "month": 2,
+      "title": "Поставщик повышает цены на 8%",
+      "description": "Себестоимость растет, маржа падает.",
+      "volume_delta": 0.0,
+      "unit_cost_delta": 0.08,
+      "credit_rate_delta": 0.0
+    },
+    {
+      "month": 3,
+      "title": "Конкурент снижает цены",
+      "description": "При сохранении цены часть спроса уйдет к конкуренту.",
+      "volume_delta": -0.06,
+      "unit_cost_delta": 0.0,
+      "credit_rate_delta": 0.0
+    },
+    {
+      "month": 4,
+      "title": "На складе выявлен неликвид",
+      "description": "Часть запасов плохо продается и требует решения.",
+      "volume_delta": 0.0,
+      "unit_cost_delta": 0.0,
+      "credit_rate_delta": 0.0
+    },
+    {
+      "month": 5,
+      "title": "Банк повышает ставку по кредиту",
+      "description": "Процентные расходы растут.",
+      "volume_delta": 0.0,
+      "unit_cost_delta": 0.0,
+      "credit_rate_delta": 0.05
+    },
+    {
+      "month": 6,
+      "title": "Появляется крупный контракт",
+      "description": "Выручка может вырасти, но дебиторка тоже.",
+      "volume_delta": 0.12,
+      "unit_cost_delta": 0.0,
+      "credit_rate_delta": 0.0
+    }
+  ],
+  "decisions": {
+    "price": {
+      "prompt": "1. Какое решение принять по цене?",
+      "options": [
+        {
+          "id": "price_down_5",
+          "label": "Снизить цену на 5%",
+          "price_delta": -0.05,
+          "volume_delta": 0.08
+        },
+        {
+          "id": "price_keep",
+          "label": "Оставить цену",
+          "price_delta": 0.0,
+          "volume_delta": 0.0
+        },
+        {
+          "id": "price_up_5",
+          "label": "Поднять цену на 5%",
+          "price_delta": 0.05,
+          "volume_delta": -0.05
+        },
+        {
+          "id": "price_up_10",
+          "label": "Поднять цену на 10%",
+          "price_delta": 0.1,
+          "volume_delta": -0.12
+        }
+      ]
+    },
+    "delay": {
+      "prompt": "2. Какую отсрочку дать клиентам?",
+      "options": [
+        {
+          "id": "delay_15",
+          "label": "15 дней",
+          "current_payment_share": 0.7,
+          "old_receivables_collection_rate": 0.6,
+          "volume_delta": -0.08
+        },
+        {
+          "id": "delay_30",
+          "label": "30 дней",
+          "current_payment_share": 0.5,
+          "old_receivables_collection_rate": 0.4,
+          "volume_delta": -0.03
+        },
+        {
+          "id": "delay_45",
+          "label": "45 дней",
+          "current_payment_share": 0.3,
+          "old_receivables_collection_rate": 0.25,
+          "volume_delta": 0.0
+        },
+        {
+          "id": "delay_60",
+          "label": "60 дней",
+          "current_payment_share": 0.1,
+          "old_receivables_collection_rate": 0.15,
+          "volume_delta": 0.07
+        }
+      ]
+    },
+    "purchase": {
+      "prompt": "3. Как управлять закупками?",
+      "options": [
+        {
+          "id": "plan",
+          "label": "Закупки по плану",
+          "purchase_factor": 1.0
+        },
+        {
+          "id": "reduce_20",
+          "label": "Сократить закупки на 20%",
+          "purchase_factor": 0.8
+        },
+        {
+          "id": "reduce_40",
+          "label": "Сократить закупки на 40%",
+          "purchase_factor": 0.6
+        },
+        {
+          "id": "increase_20",
+          "label": "Увеличить закупки на 20%",
+          "purchase_factor": 1.2
+        }
+      ]
+    },
+    "stock": {
+      "prompt": "4. Что делать с неликвидом?",
+      "options": [
+        {
+          "id": "stock_keep",
+          "label": "Не продавать",
+          "cash_inflow": 0.0,
+          "profit_impact": 0.0,
+          "inventory_delta": 0.0
+        },
+        {
+          "id": "stock_discount_20",
+          "label": "Продать со скидкой 20%",
+          "cash_inflow": 400000.0,
+          "profit_impact": -100000.0,
+          "inventory_delta": -500000.0
+        },
+        {
+          "id": "stock_discount_40",
+          "label": "Продать со скидкой 40%",
+          "cash_inflow": 600000.0,
+          "profit_impact": -400000.0,
+          "inventory_delta": -1000000.0
+        },
+        {
+          "id": "stock_writeoff_10",
+          "label": "Списать 10% запасов",
+          "cash_inflow": 0.0,
+          "profit_impact": -450000.0,
+          "inventory_delta": -450000.0
+        }
+      ]
+    },
+    "credit": {
+      "prompt": "5. Что делать с кредитом?",
+      "options": [
+        {
+          "id": "credit_none",
+          "label": "Не брать кредит",
+          "cash_delta": 0.0,
+          "credit_delta": 0.0
+        },
+        {
+          "id": "credit_plus_500",
+          "label": "Взять 500 000 ₽",
+          "cash_delta": 500000.0,
+          "credit_delta": 500000.0
+        },
+        {
+          "id": "credit_plus_1000",
+          "label": "Взять 1 000 000 ₽",
+          "cash_delta": 1000000.0,
+          "credit_delta": 1000000.0
+        },
+        {
+          "id": "credit_minus_500",
+          "label": "Погасить 500 000 ₽",
+          "cash_delta": -500000.0,
+          "credit_delta": -500000.0
+        }
+      ]
+    },
+    "expenses": {
+      "prompt": "6. Что делать с постоянными расходами?",
+      "options": [
+        {
+          "id": "expenses_keep",
+          "label": "Оставить расходы",
+          "fixed_cost_delta": 0.0,
+          "volume_delta": 0.0
+        },
+        {
+          "id": "expenses_minus_10",
+          "label": "Сократить расходы на 10%",
+          "fixed_cost_delta": -0.1,
+          "volume_delta": -0.02
+        },
+        {
+          "id": "expenses_minus_20",
+          "label": "Сократить расходы на 20%",
+          "fixed_cost_delta": -0.2,
+          "volume_delta": -0.07
+        },
+        {
+          "id": "expenses_plus_10",
+          "label": "Увеличить расходы на 10%",
+          "fixed_cost_delta": 0.1,
+          "volume_delta": 0.04
+        }
+      ]
+    },
+    "receivables": {
+      "prompt": "7. Как работать с дебиторкой?",
+      "options": [
+        {
+          "id": "unchanged",
+          "label": "Не менять",
+          "cash_inflow": 0.0,
+          "volume_delta": 0.0,
+          "extra_cost": 0.0,
+          "factoring_amount": 0.0
+        },
+        {
+          "id": "soft_reminder",
+          "label": "Мягкое напоминание клиентам",
+          "cash_inflow": 300000.0,
+          "volume_delta": 0.0,
+          "extra_cost": 0.0,
+          "factoring_amount": 0.0
+        },
+        {
+          "id": "strict_control",
+          "label": "Жесткий контроль оплат",
+          "cash_inflow": 700000.0,
+          "volume_delta": -0.05,
+          "extra_cost": 0.0,
+          "factoring_amount": 0.0
+        },
+        {
+          "id": "factoring",
+          "label": "Факторинг",
+          "cash_inflow": 1200000.0,
+          "volume_delta": 0.0,
+          "extra_cost": 60000.0,
+          "factoring_amount": 1200000.0
+        }
+      ]
+    }
+  }
+}

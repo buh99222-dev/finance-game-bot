@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.pyc
+
+finance_game_bot/.env
+finance_game_bot/game.db
+finance_game_bot/exports/
